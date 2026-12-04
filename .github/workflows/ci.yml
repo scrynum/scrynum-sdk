@@ -19,3 +19,24 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check src tests
       - run: pytest
+
+  # Publishes on every `v*` tag via PyPI Trusted Publishing (OIDC) — no
+  # API token stored in this repo. Requires a one-time pending publisher
+  # added at pypi.org/manage/project/.../settings/publishing/ for
+  # repo=scrynum/scrynum-sdk, workflow=ci.yml, environment=pypi, BEFORE
+  # the first tag is pushed.
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build
+      - run: python -m build
+      - uses: pypa/gh-action-pypa-publish@release/v1

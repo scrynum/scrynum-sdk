@@ -174,7 +174,10 @@ class ScrynumClient:
         return self._request("GET", "/export").json()
 
     def export_status(self, job_id):
-        """GET /export/{id}."""
+        """GET /export/{id}. If polling this in a loop, wait at least 5
+        seconds between calls — the API debounces identical requests made
+        faster than that and raises ScrynumError instead of returning
+        status."""
         return self._request("GET", f"/export/{job_id}").json()
 
     def export_cancel(self, job_id):

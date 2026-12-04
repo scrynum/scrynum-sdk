@@ -1,10 +1,17 @@
 # scrynum-sdk
 
-Official Python client for the [Scrynum](https://scrynum.com) domain intelligence API.
+[![CI](https://github.com/scrynum/scrynum-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/scrynum/scrynum-sdk/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/scrynum-sdk.svg)](https://pypi.org/project/scrynum-sdk/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+Official Python client for the [Scrynum](https://scrynum.com) domain intelligence API —
+domain lookups, filtered search, aggregations, and bulk dataset exports over 670M+ domains.
 
 ```bash
 pip install scrynum-sdk
 ```
+
+Get a free API key at [scrynum.com/signup-free](https://scrynum.com/signup-free) (no card required).
 
 ```python
 from scrynum import ScrynumClient
